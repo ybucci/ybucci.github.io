@@ -70,15 +70,31 @@
   li { margin: 0 0 6px; }
   a { color: var(--accent); }
   strong { font-weight: 600; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 64px; }
+  .toc {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 4px 6px;
+    margin: 0 -48px; padding: 10px 48px;
+    background: var(--card); border-bottom: 1px solid var(--line);
+  }
+  .toc a {
+    text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .toc a:hover, .toc a:focus { color: var(--accent); background: var(--accent-soft); }
   footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
   @media (max-width: 640px) {
     main { margin: 0; border: 0; border-radius: 0; padding: 24px 18px; }
     h1 { font-size: 1.6rem; }
+    .toc { position: static; margin: 0 -18px; padding: 10px 18px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .toc a { white-space: nowrap; }
+    section { scroll-margin-top: 8px; }
   }
   @media print {
     body { background: #fff; color: #000; font-size: 11pt; }
     main { margin: 0; border: 0; padding: 0; max-width: none; }
-    .actions, footer { display: none; }
+    .actions, footer, .toc { display: none; }
     a { color: #000; text-decoration: none; }
     h2 { color: #000; }
     .headline { color: #000; }
@@ -103,12 +119,21 @@
     </div>
   </header>
 
-  <section>
+  <nav class="toc" aria-label="Índice">
+    <a href="#resumo">Resumo</a>
+    <a href="#competencias">Competências</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#certificacoes">Certificações</a>
+    <a href="#formacao">Formação</a>
+    <a href="#idiomas">Idiomas</a>
+  </nav>
+
+  <section id="resumo">
     <h2>Resumo Profissional</h2>
     <p>Platform Engineer e DevOps, com mais de 7 anos em Kubernetes e mais de 13 anos de carreira em TI. Referência técnica em Kubernetes, EKS, GitOps, CI/CD e Infraestrutura como Código. Liderei uma Internal Developer Platform com Backstage e Terraform que entregou mais de 150 clusters EKS em produção, reduzindo o provisionamento de 1 semana para menos de 1 hora. Na Solfácil, reestruturei GitOps (ArgoCD), CI/CD e IaC para mais de 200 desenvolvedores e 100 aplicações. Reduzi cerca de 20% do custo com Karpenter em Spot e KEDA e quase 70% dos chamados de suporte com MCP Gateway e skills do Claude Code. Atuação em observabilidade e DevSecOps. Certificado CKA, CKAD, KCNA e KCSA, a caminho de Kubestronaut.</p>
   </section>
 
-  <section>
+  <section id="competencias">
     <h2>Competências Técnicas</h2>
     <ul>
       <li><strong>Cloud e Infraestrutura como Código:</strong> AWS (VPC, Transit Gateway, VPC Peering, Route 53, ALB/NLB, EKS, EC2, RDS, MSK/Kafka, SQS, S3, ECR, CloudWatch, KMS, Organizations, IAM (roles cross-account), IRSA, EKS Pod Identity, multi-account), Terraform (módulos reutilizáveis), Terragrunt, Ansible, Crossplane, Azure (AKS), Google Cloud (GKE Autopilot), Cloudflare</li>
@@ -124,7 +149,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="experiencia">
     <h2>Experiência Profissional</h2>
 
     <h3>DevOps Specialist | <span class="org">Solfácil</span> | Brasil</h3>
@@ -189,7 +214,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="experiencia-anterior">
     <h2>Experiência Anterior em Infraestrutura e TI</h2>
     <ul>
       <li><strong>Samba 4 Specialist / IT Process Analyst, TNS Comercial e Informática</strong> (Jun/2018 – Mai/2019): desenvolvi instalador automatizado do Samba 4 e migrei servidores físicos para virtualização (ESXi) e o sistema TS para Azure.</li>
@@ -200,7 +225,7 @@
     </ul>
   </section>
 
-  <section>
+  <section id="certificacoes">
     <h2>Certificações</h2>
     <ul>
       <li><strong>CKA:</strong> Certified Kubernetes Administrator (CNCF / Linux Foundation)</li>
@@ -211,14 +236,14 @@
     </ul>
   </section>
 
-  <section>
+  <section id="formacao">
     <h2>Formação Acadêmica</h2>
     <ul>
       <li>Análise e Desenvolvimento de Sistemas, UNINTER Centro Universitário Internacional (2019 – 04/2022)</li>
     </ul>
   </section>
 
-  <section>
+  <section id="idiomas">
     <h2>Idiomas</h2>
     <ul>
       <li><strong>Português:</strong> nativo</li>
